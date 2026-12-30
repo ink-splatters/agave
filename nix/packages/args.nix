@@ -36,7 +36,7 @@ in {
 
     mkCommonArgs = args @ {flags, ...}:
       {
-        pname = top.config.name;
+        pname = "solana-cli";
         src = craneLib.cleanCargoSource src;
 
         inherit (metaInfo) version;

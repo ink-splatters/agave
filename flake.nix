@@ -40,9 +40,6 @@
       ];
 
       options = {
-        name = lib.mkOption {
-          type = lib.types.str;
-        };
         src = lib.mkOption {
           type = lib.types.path;
         };
@@ -50,10 +47,9 @@
       config = {
         inherit systems;
 
-        name = "solana-cli";
         src = builtins.path {
           path = ./.;
-          inherit (top.config) name;
+          name = "solana-cli";
         };
 
         partitionedAttrs = {
