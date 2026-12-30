@@ -7,14 +7,8 @@
         extraDummyScript = ''
           mkdir -p \
             "$out/client-test/tests" \
-            "$out/programs/bpf-loader-tests/tests" \
-            "$out/programs/ed25519-tests/tests" \
-            "$out/programs/zk-elgamal-proof-tests/tests" \
             "$out/rpc-test/tests"
           touch "$out/client-test/tests/client.rs"
-          touch "$out/programs/bpf-loader-tests/tests/common.rs"
-          touch "$out/programs/ed25519-tests/tests/process_transaction.rs"
-          touch "$out/programs/zk-elgamal-proof-tests/tests/process_transaction.rs"
           touch "$out/rpc-test/tests/rpc.rs"
         '';
       });
