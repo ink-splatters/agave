@@ -74,7 +74,6 @@ in {
             zstd
           ]
           ++ optionals isDarwin [
-            pkgs.apple-sdk_15
             libcxx
           ];
 
@@ -91,21 +90,23 @@ in {
     options = {
       commonArgs = lib.mkOption {
         type = lib.types.attrs;
-        default = mkCommonArgs {
-          flags = flags ++ optionals isDarwin ["target-cpu=apple-m1"];
-          CFLAGS = CFLAGS ++ optionals isDarwin ["-mcpu=apple-m1"];
-        };
       };
 
       commonArgsNative = lib.mkOption {
         type = lib.types.attrs;
+      };
+    };
+    config = {
+      commonArgs = mkCommonArgs {
+        flags = flags ++ optionals isDarwin ["target-cpu=apple-m1"];
+        CFLAGS = CFLAGS ++ optionals isDarwin ["-mcpu=apple-m1"];
+      };
 
-        default = mkCommonArgs {
-          NIX_ENFORCE_NO_NATIVE = 0;
+      commonArgsNative = mkCommonArgs {
+        NIX_ENFORCE_NO_NATIVE = 0;
 
-          flags = flags ++ ["target-cpu=apple-m1"];
-          CFLAGS = CFLAGS ++ ["-mcpu=apple-m1"];
-        };
+        flags = flags ++ ["target-cpu=native"];
+        CFLAGS = CFLAGS ++ ["-mcpu=native"];
       };
     };
   };
